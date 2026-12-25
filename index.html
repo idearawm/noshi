@@ -40,6 +40,9 @@ body.checking #check{display:grid}body.checking #input{display:none}
 #msg{flex:1 0 100%;margin:0;font-size:16px}#msg:empty{display:none}
 #fine{display:none;background:#fff;color:var(--ink);border-radius:4px;padding:6px 18px 18px;overflow-y:auto;overscroll-behavior:contain}
 .adj #fine{display:block}#check.adj{grid-template-columns:minmax(0,1fr) 380px}.adj header,.adj #bar{grid-column:1/-1}.adj #fine{grid-column:2;grid-row:2/4}
+#szr{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px}#pickt{display:flex;flex:1 0 170px}#pickt button{flex:1;border-radius:4px 0 0 4px}#pickt button+button{border-radius:0 4px 4px 0;margin-left:-1px}#pickt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+#stp{display:flex;align-items:center;gap:6px}#stp button{width:52px;padding:0;font-size:22px}#pct{min-width:58px;text-align:center;font-weight:700}#maxd{margin:6px 0 0;min-height:1.5em}
+.adj #view{touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}.adj #view svg{pointer-events:none}.mk{fill:none;stroke:#2f6fd0;stroke-width:.35;stroke-dasharray:1.4 1.2;opacity:.55}.mk.on{fill:rgb(47 111 208/.1);stroke-width:.7;stroke-dasharray:none;opacity:1}
 #size{display:grid;gap:10px;margin-top:10px}#size[hidden]{display:none}#size div{display:flex;align-items:center;gap:8px}#size input{width:84px;margin:0;text-align:center}#size button{width:52px;padding:0;font-size:22px}
 #check.adj{grid-template-rows:minmax(0,1fr) auto}.adj header,.adj #facts,.adj #back,.adj #go,.adj #next,.adj #msg{display:none}.adj #view{grid-area:1/1}.adj #fine{grid-area:1/2!important}.adj #bar{grid-area:2/1/3/-1!important}.adj #tune{flex:1;background:#fff;color:var(--ac);border-color:#fff;font-weight:700;font-size:18px}
 @media(max-width:860px){#check{padding:16px 16px 20px}#check.adj{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:12px}.adj #view{grid-area:1/1!important;height:min(26vh,48vw)}.adj #fine{grid-area:2/1!important}.adj #bar{grid-area:3/1!important}#facts dd{font-size:22px}#check h2{font-size:22px}}
@@ -99,8 +102,9 @@ details{border-top:1px solid var(--line);padding:4px 0}summary{min-height:50px;d
 <div id="view"></div>
 <dl id="facts"></dl>
 <aside id="fine"><p id="note" role="status"></p>
-<label for="ts">表書きの大きさ <span id="tsv"></span></label><input type="range" id="ts" min="50" max="150" step="5">
-<label for="ns">名前の大きさ <span id="nsv"></span></label><input type="range" id="ns" min="50" max="150" step="5">
+<div id="sz"><p class="ask" style="margin-top:8px">文字の大きさ</p><p class="hint" style="margin-top:2px">見本の文字を押して選び、2本の指で広げたり縮めたりします。</p>
+<div id="szr"><div id="pickt"><button data-t="ts">表書き</button><button data-t="ns">名前</button></div><div id="stp"><button data-d="-5" aria-label="選んだ文字を小さく">−</button><output id="pct">100%</output><button data-d="5" aria-label="選んだ文字を大きく">＋</button></div></div><p id="maxd" class="hint" role="status"></p></div>
+<input type="hidden" id="ts"><input type="hidden" id="ns">
 <label for="paper">紙のサイズ</label><select id="paper"></select>
 <div id="size"><div><span>横</span><button data-k="pw" data-d="-5" aria-label="横を5mm小さく">−</button><input type="number" id="pw" min="120" max="297" inputmode="numeric" aria-label="横（mm）"><button data-k="pw" data-d="5" aria-label="横を5mm大きく">＋</button></div><div><span>縦</span><button data-k="ph" data-d="-5" aria-label="縦を5mm小さく">−</button><input type="number" id="ph" min="60" max="210" inputmode="numeric" aria-label="縦（mm）"><button data-k="ph" data-d="5" aria-label="縦を5mm大きく">＋</button><span>mm</span></div></div><label for="title">表書き</label><input type="text" id="title" maxlength="14">
 <div class="three"><div><label for="knot">水引の結び</label><select id="knot"><option value="bow">蝶結び</option><option value="cut">結び切り</option><option value="awaji">あわじ結び</option><option value="none">なし</option></select></div>
@@ -276,15 +280,15 @@ function face(o,w,h,tan){
  if(o.knot!=='none')s+=`<g${g} transform="translate(${cx} ${cy})">${mizuhiki(o,w/2,k*1.12)}</g>`;
  if(o.noshi)s+=`<g${g} transform="translate(${tan?w-15:w-w*.115} ${h*.185})">${noshiMark(k*(tan?.8:1.05))}</g>`;
  const bk=h/210,top=(tan?.09:.075)*h,te=cy-(o.knot==='none'?8:o.knot==='bow'?15:o.knot==='cut'?25:21)*k,ns=cy+(o.knot==='none'?8:o.knot==='awaji'?(o.org.trim()||o.n2.trim()?31:24):o.knot==='bow'?((o.org.trim()||(!o.couple&&people(o).list.length>1))?31:17):20)*k,ne=h*.945;
- let t=vtext(o.title,cx,top,te,(tan?15:19)*bk,1.55,.4,o.ts/100);
+ let t0=vtext(o.title,cx,top,te,(tan?15:19)*bk,1.55,.4,o.ts/100),t='';
  const {cols,rows}=nameGrid(o),nc=cols.length,nz=(tan?11:14)*bk*(nc>2?.84:nc>1?.92:1),room=ne-ns,most=rows?room/(rows*1.02):nz;
  const fs=Math.min(Math.min(nz,most)*o.ns/100,most),st=rows?Math.max(fs*1.02,Math.min(room/rows,fs*1.3)):fs,T=ns+(room-(st*rows-(st-fs)))*.3*(rows?1:0),gap=fs*1.36;
  const xs=cols.map((_,i)=>o.couple?cx-i*gap:cx+((nc-1)/2-i)*gap);
  cols.forEach((col,i)=>col.forEach(b=>{const n=b.c.length,k=n>1&&n<b.n?(b.n-1)/(n-1):1,step=st*(k>2?1:k);b.c.forEach((ch,j)=>t+=glyph(ch,xs[i],T+b.at*st+j*step+fs/2,fs))}));
  if(o.org.trim())t+=nc?vtext(o.org,Math.max(...xs)+fs*1.12,T,ne,fs*.55,1.1,0):vtext(o.org,cx,ns,ne,nz,1.1,.3,o.ns/100);
  const tl=(te-top)/(seg(o.title).reduce((a,c)=>a+(/\s/.test(c)?.5:1),0)*1.02||1),tb=(tan?15:19)*bk;
- full={t:o.ts>100&&Math.min(tb,tl)*o.ts/100>tl,n:o.ns>100&&Math.min(nz,most)*o.ns/100>most};
- s+=`<g transform="translate(${only?+o.dx||0:0} ${only?+o.dy||0:0})" fill="${o.pale?'#85858a':'#111'}" font-family="${FONTS[o.font][1]}"${o.font==='min'?' font-weight="600"':''}>${t}</g>`;
+ full={ts:tl/Math.min(tb,tl)*100,ns:rows||o.org.trim()?most/Math.min(nz,most)*100:150};
+ s+=`<g transform="translate(${only?+o.dx||0:0} ${only?+o.dy||0:0})" fill="${o.pale?'#85858a':'#111'}" font-family="${FONTS[o.font][1]}"${o.font==='min'?' font-weight="600"':''}><g data-t="ts">${t0}</g><g data-t="ns">${t}</g></g>`;
  if(o.shop.trim())s+=`<text x="${8*bk}" y="${h-7*bk}" font-size="${(tan?3:4)*bk}" fill="#444" font-family="${FONTS.min[1]}">${esc(o.shop)}</text>`;
  return s}
 const lim=(v,a,b,d)=>{v=+v;return v?Math.min(b,Math.max(a,v)):d};
@@ -316,7 +320,7 @@ const KN={bow:'蝶結び',cut:'結び切り',awaji:'あわじ結び',none:'水�
 function draw(){const o=read(),u=use;store.cur=o;persist();
  document.body.classList.toggle('mourn',!!u&&u[5]==='m');
  $('view').innerHTML=u?sheet(o):'';
- $('go').disabled=!u;$('note').textContent=u?advise(o):'';$('tsv').textContent=o.ts+'%'+(u&&full.t?'（これが紙に入る最大です）':'');$('nsv').textContent=o.ns+'%'+(u&&full.n?'（これが紙に入る最大です）':'');
+ $('go').disabled=!u;$('note').textContent=u?advise(o):'';mark(o);
  $('pick').hidden=!!u;$('picked').hidden=!u;$('step2').hidden=!u;$('who').textContent=u?u[6]:'';
  $('facts').innerHTML=[['表書き',o.title],...(o.org.trim()?[['会社名・肩書き',o.org]]:[]),['お名前',nameList(o)||'なし']].map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
  if(u){$('pname').textContent=u[0];$('auto').textContent=`「${o.title}」　${o.knot==='none'?'水引なし':CN[o.color]+'の'+KN[o.knot]}　のし${o.noshi?'あり':'なし'}`}
@@ -332,9 +336,29 @@ $('size').addEventListener('change',e=>{const i=e.target;i.value=lim(i.value,+i.
 const ORDER=[0,6,1,3,2,5,4];
 $('items').innerHTML=ORDER.map(k=>`<section><h3>${USES[k][0]}</h3>${USES[k][1].map(u=>`<button data-u="${FLAT.indexOf(u)}">${u[0]}${u[7]?`<small>${u[7]}</small>`:''}</button>`).join('')}</section>`).join('');
 /* 入力画面と、お客様に見せる確認画面 */
-function show(c){document.activeElement?.blur();document.body.classList.toggle('checking',c);$('check').classList.remove('adj');$('tune').textContent='調整';$('msg').textContent='';$('next').hidden=true;if(c)warm();scrollTo(0,0)}
+function show(c){document.activeElement?.blur();document.body.classList.toggle('checking',c);$('check').classList.remove('adj');$('tune').textContent='調整';draw();$('msg').textContent='';$('next').hidden=true;if(c)warm();scrollTo(0,0)}
 $('see').onclick=()=>show(true);$('back').onclick=()=>show(false);
-$('tune').onclick=()=>{const on=$('check').classList.toggle('adj');$('tune').textContent=on?'調整を終わる':'調整'};
+/* 見本の文字を選んで、2本指で大きさを変える（調整中だけ） */
+let sel='ns';const touch=new Map();let pin=null,raf=0;
+const top_=k=>Math.max(50,Math.min(150,Math.floor((full[k]||150)+.01)));
+function mark(o){const a=$('check').classList.contains('adj');for(const b of $('pickt').children)b.setAttribute('aria-pressed',b.dataset.t===sel);
+ const v=Math.min(+o[sel],top_(sel));$('pct').textContent=Math.round(v)+'%';$('maxd').textContent=v>=top_(sel)?'これが紙に入る最大です。':'';
+ if(a)for(const g of $('view').querySelectorAll('g[data-t]')){if(!g.childElementCount)continue;const b=g.getBBox(),r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  for(const[k,x]of Object.entries({x:b.x-2,y:b.y-1,width:b.width+4,height:b.height+2,rx:1,class:'mk'+(g.dataset.t===sel?' on':'')}))r.setAttribute(k,x);g.append(r)}}
+function setSize(v){$(sel).value=Math.max(50,Math.min(top_(sel),v));cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+const half=y=>{const b=$('view').getBoundingClientRect();return y<b.top+b.height/2?'ts':'ns'};
+{const w=$('view'),on=()=>$('check').classList.contains('adj'),gap=()=>{const[a,b]=[...touch.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+ w.addEventListener('pointerdown',e=>{if(!on())return;try{w.setPointerCapture(e.pointerId)}catch(_){}touch.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(touch.size===1){sel0=sel;sel=half(e.clientY);draw()}
+  // 2本の指が上下に分かれたときは、先に選んでいた文字を変える
+  if(touch.size===2){const[a,b]=[...touch.values()];sel=half(a.y)===half(b.y)?half(a.y):sel0;draw();pin={d:Math.max(20,gap()),v:Math.min(+$(sel).value,top_(sel))}}});
+ w.addEventListener('pointermove',e=>{if(!touch.has(e.pointerId))return;touch.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pin&&touch.size===2)setSize(pin.v*gap()/pin.d)});
+ for(const t of['pointerup','pointercancel'])w.addEventListener(t,e=>{touch.delete(e.pointerId);if(touch.size<2)pin=null});
+ for(const t of['gesturestart','gesturechange'])w.addEventListener(t,e=>{if(on())e.preventDefault()})}
+let sel0='ns';
+$('pickt').onclick=e=>{const b=e.target.closest('button');if(b){sel=b.dataset.t;draw()}};
+$('stp').onclick=e=>{const b=e.target.closest('button');if(b)setSize(Math.round(Math.min(+$(sel).value,top_(sel))/5)*5+ +b.dataset.d)};
+$('tune').onclick=()=>{const on=$('check').classList.toggle('adj');$('tune').textContent=on?'調整を終わる':'調整';touch.clear();pin=null;draw()};
 const choose=u=>{use=u;$('msg').textContent='';preset();draw();scrollTo(0,0);$('sei').focus()};
 $('items').onclick=e=>{const b=e.target.closest('button');if(b)choose(FLAT[+b.dataset.u])};
 /* 入口の切り替え */
