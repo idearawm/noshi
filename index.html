@@ -54,7 +54,7 @@ h2{font-size:18px;margin:0 0 6px}
 
 #picked{display:flex;gap:12px;align-items:center;border:2px solid var(--ac);border-radius:4px;padding:10px 12px}#picked div{flex:1}#picked b{display:block;font-size:18px}#picked span{font-size:14px;color:var(--sub)}
 [hidden]{display:none!important}#who{margin:0;font-size:15px}#none{font-size:15px;margin:12px 0 0}
-#sei,#n1,#n2,#n3{height:54px;font-size:20px}.opts button:disabled{opacity:.45}.adds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:12px}.pp b{grid-column:1/-1;font-size:15px}.pp label{margin-top:4px}.pp div:last-child{grid-column:2}.pp input{height:54px!important;font-size:20px!important}.opts button:disabled{opacity:.45}.adds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 details{border-top:1px solid var(--line);padding:4px 0}summary{min-height:50px;display:flex;align-items:center;cursor:pointer;color:var(--sub)}summary::before{content:"▸";margin-right:8px}details[open] summary::before{content:"▾"}details[open]{padding-bottom:18px}
 #print{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -74,10 +74,10 @@ details{border-top:1px solid var(--line);padding:4px 0}summary{min-height:50px;d
 <section id="step2" hidden><div class="nar"><h2>2. 名前を入れてください</h2>
 <p id="who"></p>
 <div id="nm"><button data-m="one">1人・1つの名前</button><button data-m="fam">夫婦・家族<br>（同じ名字）</button><button data-m="sep">別々の名前</button></div>
-<div id="seiw"><label for="sei">名字</label><input type="text" id="sei" maxlength="10" autocomplete="off"></div>
-<label for="n1" id="l1">名前</label><input type="text" id="n1" maxlength="16" autocomplete="off">
-<div id="more"><label for="n2" id="l2">2人目</label><input type="text" id="n2" maxlength="16" autocomplete="off">
-<label for="n3" id="l3">3人目</label><input type="text" id="n3" maxlength="16" autocomplete="off"></div>
+<p class="hint" id="nh"></p>
+<div class="pp"><b id="p1">1人目</b><div><label for="sei">名字</label><input type="text" id="sei" maxlength="16" autocomplete="off"></div><div><label for="n1" id="l1">名前</label><input type="text" id="n1" maxlength="16" autocomplete="off"></div></div>
+<div id="more"><div class="pp"><b>2人目</b><div class="sx"><label for="s2">名字</label><input type="text" id="s2" maxlength="16" autocomplete="off"></div><div><label for="n2">名前</label><input type="text" id="n2" maxlength="16" autocomplete="off"></div></div>
+<div class="pp"><b>3人目（いなければ空欄）</b><div class="sx"><label for="s3">名字</label><input type="text" id="s3" maxlength="16" autocomplete="off"></div><div><label for="n3">名前</label><input type="text" id="n3" maxlength="16" autocomplete="off"></div></div></div>
 <input type="checkbox" id="couple" hidden>
 <div id="orgw" hidden><label for="org">会社名・肩書き</label><input type="text" id="org" maxlength="24" autocomplete="off"></div>
 <p class="adds"><button id="addo">＋ 会社名を入れる</button></p>
@@ -177,8 +177,8 @@ const FLAT=USES.flatMap(g=>g[1]);
 const PAPERS={cut:['店のサイズ',297,210],trial:['A4に印刷して切る',297,210],a4:['A4 横',297,210],a3:['A3 横',420,297],b4:['B4 横',364,257],b5:['B5 横',257,182],a5:['A5 横',210,148],tan:['短冊のし（A4横に3枚・裁断）',297,210,3]};
 const FONTS={syuku:['毛筆・楷書風',"'Yuji Syuku','HG正楷書体-PRO','HGSeikaishotaiPRO','YuKyokasho','Klee',serif"],boku:['毛筆・太め',"'Yuji Boku','HG行書体','HGGyoshotai',serif"],min:['明朝体',"'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif"]};
 const COLORS={red:[['#fff','#bdb6b0'],['#cf1f2e','#8f0f1b']],black:[['#fff','#b3b3b3'],['#2b2b2e','#000']],yellow:[['#fff','#b9b5a8'],['#f0c419','#b08a00']]};
-const IDS=['title','org','sei','n1','n2','n3','couple','knot','color','cords','noshi','paper','mode','dx','dy','font','ts','ns','pale','shop','mc','pw','ph'];
-const DEF={title:'御祝',org:'',sei:'',n1:'',n2:'',n3:'',couple:false,knot:'bow',color:'red',cords:'5',noshi:true,paper:'cut',pw:297,ph:150,mode:'all',dx:0,dy:0,font:'syuku',ts:100,ns:100,pale:false,shop:'',mc:'black'};
+const IDS=['title','org','sei','s2','s3','n1','n2','n3','couple','knot','color','cords','noshi','paper','mode','dx','dy','font','ts','ns','pale','shop','mc','pw','ph'];
+const DEF={title:'御祝',org:'',sei:'',s2:'',s3:'',n1:'',n2:'',n3:'',couple:false,knot:'bow',color:'red',cords:'5',noshi:true,paper:'cut',pw:297,ph:150,mode:'all',dx:0,dy:0,font:'syuku',ts:100,ns:100,pale:false,shop:'',mc:'black'};
 const SHOP=['paper','mode','dx','dy','font','shop','mc','pw','ph'],CUST=IDS.filter(i=>!SHOP.includes(i)&&i!=='use');
 let use=null,store={cur:DEF,saved:[]};
 // 店の設定だけ引き継ぐ。前のお客様の入力は残さない
@@ -246,17 +246,21 @@ function glyph(ch,x,cy,fs){const rot=/[ー－―〜～（）「」【】＝…]/
  return `<text x="${px.toFixed(2)}" y="${(py+fs*.36).toFixed(2)}" font-size="${fs.toFixed(2)}" text-anchor="middle"${rot?` transform="rotate(90 ${px.toFixed(2)} ${py.toFixed(2)})"`:''}>${esc(ch)}</text>`}
 /* 名前：全員を同じマス目に並べ、上端と下端をそろえる
    cols=列（右から）　各列=[{c:文字, at:始まりの行, n:使う行数}]　rows=全体の行数 */
-function nameGrid(o){const ns=t=>seg(t).filter(c=>!/\s/.test(c)),sp=t=>t.trim().split(/\s+/),raw=[o.n1,o.n2,o.n3].filter(t=>t.trim()),L=a=>Math.max(0,...a.map(c=>c.length));
- let sei=(o.sei||'').trim();
- if(o.couple){let g=[...raw];if(!sei&&g[0]&&sp(g[0]).length>1){const p=sp(g[0]);sei=p[0];g[0]=p.slice(1).join('')}
-  // 2人目以降にも名字が入っていたら省く
-  const S=ns(sei),G=g.map((t,i)=>{const c=ns(t);return S.length&&c.length>S.length&&c.slice(0,S.length).join('')===S.join('')?c.slice(S.length):c}),h=L(G),at=S.length+(S.length&&h?.35:0);
+// 入力をそろえる：空白は全角・半角とも取り除く。片方の欄に「山田 太郎」と入っていたら分ける
+function people(o){const z=t=>(t||'').trim(),j=t=>z(t).replace(/\s+/g,''),fam=o.couple;let P=[[o.sei,o.n1],[fam?'':o.s2,o.n2],[fam?'':o.s3,o.n3]].map(([s,g])=>{s=z(s);g=z(g);
+  if(!g&&!fam&&/\s/.test(s)){const a=s.split(/\s+/);return[a[0],a.slice(1).join('')]}
+  if(!s&&/\s/.test(g)){const a=g.split(/\s+/);return[a[0],a.slice(1).join('')]}return[j(s),j(g)]});
+ if(fam){const S=P[0][0];return{fam,sei:S,given:P.map(p=>p[1]).filter(Boolean).map(g=>S&&g.length>S.length&&g.startsWith(S)?g.slice(S.length):g)}}
+ return{fam,list:P.filter(p=>p[0]||p[1])}}
+function nameGrid(o){const L=a=>Math.max(0,...a.map(c=>c.length)),p=people(o);
+ if(p.fam){const S=seg(p.sei),G=p.given.map(seg),h=L(G),at=S.length+(S.length&&h?.35:0);
   if(!G.length)return S.length?{cols:[[{c:S,at:0,n:S.length}]],rows:S.length}:{cols:[],rows:0};
   return{cols:G.map((c,i)=>[...(i||!S.length?[]:[{c:S,at:0,n:S.length}]),{c,at,n:h}]),rows:at+h}}
- const P=raw.map(sp);
- if(P.length&&P.every(p=>p.length===2)){const A=P.map(p=>ns(p[0])),B=P.map(p=>ns(p[1])),a=L(A),b=L(B);return{cols:P.map((_,i)=>[{c:A[i],at:0,n:a},{c:B[i],at:a+.5,n:b}]),rows:a+.5+b}}
- const C=raw.map(t=>ns(t)),h=L(C);return{cols:C.map(c=>[{c,at:0,n:h}]),rows:h}}
-const nameList=o=>{const S=(o.sei||'').trim(),n=[o.n1,o.n2,o.n3].map(t=>t.trim()).filter(Boolean).map(t=>o.couple&&S&&t.length>S.length&&t.startsWith(S)?t.slice(S.length).trim():t).join('・');return o.couple?[(o.sei||'').trim(),n].filter(Boolean).join('　'):n};
+ const Q=p.list.map(x=>x.map(t=>t?seg(t):[])),both=Q.filter(q=>q[0].length&&q[1].length),a=L(both.map(q=>q[0])),b=L(both.map(q=>q[1])),
+  one=q=>q[0].length?q[0]:q[1],rows=Math.max(both.length?a+.5+b:0,...Q.filter(q=>!both.includes(q)).map(q=>one(q).length));
+ // 名字と名前がある人は境目をそろえる。片方だけの人は、名字の長さなら上に、それより長ければ全体にそろえる
+ return{cols:Q.map(q=>both.includes(q)?[{c:q[0],at:0,n:a},{c:q[1],at:a+.5,n:b}]:[{c:one(q),at:0,n:both.length&&q[0].length&&q[0].length<=a?a:rows}]),rows}}
+const nameList=o=>{const p=people(o);return p.fam?[p.sei,p.given.join('・')].filter(Boolean).join('　'):p.list.map(x=>x.filter(Boolean).join('　')).join('・')};
 function vtext(str,x,y0,y1,size,stretch,al,cls){ // al: 0=上 .5=中 1=下
  const c=seg(str);if(!c.length)return'';const H=y1-y0,u=c.map(ch=>/\s/.test(ch)?.5:1),tot=u.reduce((a,b)=>a+b,0);
  const fs=Math.min(size,H/(tot*1.02)),st=Math.max(fs*1.02,Math.min(H/tot,fs*stretch)),used=st*tot-(st-fs);let y=y0+(H-used)*al,o='';
@@ -269,7 +273,7 @@ function face(o,w,h,tan){
  const k=tan?.72*h/210:h/210,cy=h*.5,cx=w/2,only=o.mode==='text',g=only?' class="ghost" opacity=".28"':'';let s='';
  if(o.knot!=='none')s+=`<g${g} transform="translate(${cx} ${cy})">${mizuhiki(o,w/2,k*1.12)}</g>`;
  if(o.noshi)s+=`<g${g} transform="translate(${tan?w-15:w-w*.115} ${h*.185})">${noshiMark(k*(tan?.8:1.05))}</g>`;
- const bk=h/210,top=(tan?.09:.075)*h,te=cy-(o.knot==='none'?8:o.knot==='bow'?15:o.knot==='cut'?25:21)*k,ns=cy+(o.knot==='none'?8:o.knot==='awaji'?(o.org.trim()||o.n2.trim()?31:24):o.knot==='bow'?((o.org.trim()||(!o.couple&&(o.n2.trim()||o.n3.trim())))?31:17):20)*k,ne=h*.945;
+ const bk=h/210,top=(tan?.09:.075)*h,te=cy-(o.knot==='none'?8:o.knot==='bow'?15:o.knot==='cut'?25:21)*k,ns=cy+(o.knot==='none'?8:o.knot==='awaji'?(o.org.trim()||o.n2.trim()?31:24):o.knot==='bow'?((o.org.trim()||(!o.couple&&people(o).list.length>1))?31:17):20)*k,ne=h*.945;
  let t=vtext(o.title,cx,top,te,(tan?15:19)*bk*o.ts/100,1.55,.4);
  const {cols,rows}=nameGrid(o),nc=cols.length,nz=(tan?11:14)*bk*o.ns/100*(nc>2?.84:nc>1?.92:1),room=ne-ns;
  const fs=rows?Math.min(nz,room/(rows*1.02)):nz,st=rows?Math.max(fs*1.02,Math.min(room/rows,fs*1.3)):fs,T=ns+(room-(st*rows-(st-fs)))*.3*(rows?1:0),gap=fs*1.36;
@@ -327,7 +331,7 @@ $('items').innerHTML=ORDER.map(k=>`<section><h3>${USES[k][0]}</h3>${USES[k][1].m
 function show(c){document.activeElement?.blur();document.body.classList.toggle('checking',c);$('check').classList.remove('adj');$('tune').textContent='調整';$('msg').textContent='';$('next').hidden=true;if(c)warm();scrollTo(0,0)}
 $('see').onclick=()=>show(true);$('back').onclick=()=>show(false);
 $('tune').onclick=()=>{const on=$('check').classList.toggle('adj');$('tune').textContent=on?'調整を閉じる':'調整'};
-const choose=u=>{use=u;$('msg').textContent='';preset();draw();scrollTo(0,0);$('n1').focus()};
+const choose=u=>{use=u;$('msg').textContent='';preset();draw();scrollTo(0,0);$('sei').focus()};
 $('items').onclick=e=>{const b=e.target.closest('button');if(b)choose(FLAT[+b.dataset.u])};
 /* 入口の切り替え */
 let tab='word';
@@ -347,16 +351,18 @@ const reset=()=>{use=null;$('word').value='';$('which').innerHTML='';$('msg').te
 $('again').onclick=()=>{reset();draw()};
 let nmode='one';
 function setNames(m){nmode=m;for(const b of $('nm').children)b.setAttribute('aria-pressed',b.dataset.m===m);
- $('seiw').hidden=m!=='fam';$('more').hidden=m==='one';$('couple').checked=m==='fam';
- $('l1').textContent=m==='fam'?'1人目の名前（名字なし）':m==='sep'?'1人目（右端に入ります）':'名前';
- $('l2').textContent=m==='fam'?'2人目の名前（名字なし）':'2人目';$('l3').textContent=(m==='fam'?'3人目の名前（名字なし）':'3人目')+'　いなければ空欄'}
-$('nm').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===nmode)return;const m=b.dataset.m,n1=$('n1'),sei=$('sei');
+ $('more').hidden=m==='one';$('couple').checked=m==='fam';$('p1').hidden=m==='one';
+ for(const e of document.querySelectorAll('.sx'))e.hidden=m==='fam';
+ $('nh').textContent=m==='one'?'片方だけでも大丈夫です（「山田家」、店名、赤ちゃんの名前など）。':m==='fam'?'名字は1人目に1回だけ入れます。':'1人目が一番右に入ります。'}
+$('nm').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m===nmode)return;const m=b.dataset.m;
  // 切り替えても、入れた名前はできるだけ引き継ぐ
- if(m==='fam'){const p=n1.value.trim().split(/\s+/);if(p.length>1){sei.value=p[0];n1.value=p.slice(1).join('')}}
- else if(nmode==='fam'){const s=sei.value.trim();if(s)for(const i of['n1','n2','n3'])if($(i).value.trim()||i==='n1')$(i).value=(s+' '+$(i).value.trim()).trim();sei.value=''}
- if(m==='one')$('n2').value=$('n3').value='';
- setNames(m);draw();(m==='fam'&&!sei.value?sei:n1).focus()};
-const open2=()=>{setNames($('couple').checked?'fam':$('n2').value||$('n3').value?'sep':'one');$('orgw').hidden=!$('org').value;$('addo').hidden=!$('orgw').hidden};
+ if(m==='sep'&&nmode==='fam')for(const i of['2','3'])if($('n'+i).value.trim())$('s'+i).value=$('sei').value;
+ if(m==='fam')$('s2').value=$('s3').value='';
+ if(m==='one')for(const i of['s2','s3','n2','n3'])$(i).value='';
+ setNames(m);draw()};
+// 前の版で保存した「山田 太郎」を、名字と名前の欄に分ける
+const split=o=>{const q={...o};for(const[s,n]of[['sei','n1'],['s2','n2'],['s3','n3']]){q[s]=q[s]||'';const a=(q[n]||'').trim().split(/\s+/);if(!q[s]&&a.length>1&&!(q.couple&&s!=='sei')){q[s]=a[0];q[n]=a.slice(1).join('')}}return q};
+const open2=()=>{setNames($('couple').checked?'fam':['s2','s3','n2','n3'].some(i=>$(i).value)?'sep':'one');$('orgw').hidden=!$('org').value;$('addo').hidden=!$('orgw').hidden};
 $('addo').onclick=()=>{$('orgw').hidden=false;$('addo').hidden=true;$('org').focus()};
 $('next').onclick=()=>{reset();$('free').value='';freeOk();setTab('word');fill({...DEF,...Object.fromEntries(SHOP.map(k=>[k,store.cur[k]]))});open2();draw();show(false)};
 /* 印刷したもの */
@@ -364,7 +370,7 @@ function keep(){const o={u:use};CUST.forEach(i=>o[i]=store.cur[i]);const j=JSON.
  store.saved=[o,...store.saved.filter(s=>JSON.stringify(s)!==j)].slice(0,30);persist();list();$('next').hidden=false}
 const nm=s=>[].concat(s.u)[0];
 function list(){$('list').innerHTML=store.saved.map((s,i)=>`<li><button data-o="${i}">${esc([s.title,nm(s)===s.title?'':nm(s),s.org,nameList({n1:'',n2:'',n3:'',...s})].filter(Boolean).join('　'))}</button><button data-d="${i}" aria-label="${esc(s.title+' '+s.n1)}を削除">削除</button></li>`).join('')||'<li class="hint">まだありません</li>'}
-$('list').onclick=e=>{const d=e.target.dataset;if(d.o){const s=store.saved[d.o];use=Array.isArray(s.u)?s.u:FLAT.find(u=>u[0]===s.u)||FLAT[0];fill({...store.cur,sei:'',...s});open2();draw();show(true)}else if(d.d){store.saved.splice(d.d,1);persist();list()}};
+$('list').onclick=e=>{const d=e.target.dataset;if(d.o){const s=store.saved[d.o];use=Array.isArray(s.u)?s.u:FLAT.find(u=>u[0]===s.u)||FLAT[0];fill(split({...store.cur,sei:'',s2:'',s3:'',...s}));open2();draw();show(true)}else if(d.d){store.saved.splice(d.d,1);persist();list()}};
 $('app').addEventListener('input',e=>{if(['word','free'].includes(e.target.id))return;if(e.target.id==='mc'&&use&&use[5]==='m')$('color').value=$('mc').value;draw()});
 const prep=()=>{$('print').innerHTML=!use?'':sheet(read(),true)};
 addEventListener('beforeprint',prep);
@@ -399,7 +405,7 @@ const hosted=!!(window.claude&&window.claude.use);let dl=null;
 if(hosted)window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
 const say=t=>{$('msg').textContent=t};
 // 押した直後に共有画面を開く必要があるので、書体は先に読み込んでおく
-const warm=()=>{const o=read(),f=FONTS[o.font][1].split(',')[0],t=o.title+o.org+o.sei+o.n1+o.n2+o.n3;return Promise.all([document.fonts.load(`40px ${f}`,t||'祝'),document.fonts.load("600 40px 'Shippori Mincho'",o.shop+'この線で切ってください')]).catch(()=>{})};
+const warm=()=>{const o=read(),f=FONTS[o.font][1].split(',')[0],t=o.title+o.org+o.sei+o.s2+o.s3+o.n1+o.n2+o.n3;return Promise.all([document.fonts.load(`40px ${f}`,t||'祝'),document.fonts.load("600 40px 'Shippori Mincho'",o.shop+'この線で切ってください')]).catch(()=>{})};
 $('go').onclick=async()=>{const b=$('go');b.disabled=true;say('');
  try{await Promise.race([warm(),new Promise(r=>setTimeout(r,2500))]);
   if(!hosted&&!tablet){prep();window.print();keep();return}
