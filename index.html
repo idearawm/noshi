@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>のし紙作成</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><link rel="icon" href="icon180.png"><meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="のし紙作成"><meta name="format-detection" content="telephone=no">
+<style id="pg"></style>
+<style>
+:root{color-scheme:light;--desk:#a5222b;--ac:#a5222b;--ink:#211c1b;--sub:#6a605d;--line:#d9d3cf}
+body.mourn{--desk:#474c57;--ac:#3a3f4a}
+*{box-sizing:border-box;min-width:0}
+body{-webkit-text-size-adjust:100%;margin:0;color:var(--ink);background:#fff;font:16px/1.5 "Hiragino Sans","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+#input{max-width:1240px;margin:0 auto;padding:14px 28px 48px}.nar{max-width:640px}
+h1{font-size:22px;margin:0 0 10px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 18px}
+legend{float:left;width:100%;font-weight:700;margin-bottom:8px;padding:0}legend+*{clear:both}
+label{display:block;font-size:14px;color:var(--sub);margin-top:10px}
+input[type=text],input[type=number],select{display:block;width:100%;height:50px;font-size:17px;font-family:inherit;color:var(--ink);background:#fff;border:1px solid #a89f9b;border-radius:4px;padding:0 10px;margin-top:3px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ac);display:block}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--ac);margin:0;flex:none}
+.ck{display:flex;align-items:center;gap:10px;min-height:50px;color:var(--ink);font-size:16px;margin:4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
+button{font:inherit;min-height:50px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:4px;border:1px solid #a89f9b;background:#fff;color:var(--ink);padding:0 14px;cursor:pointer}
+@media(hover:hover){button:hover{border-color:var(--ink)}}button:active{background:#ece7e3}.pri:active{opacity:.8}
+:focus-visible{outline:3px solid #2f6fd0;outline-offset:1px}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+#note{font-size:14px;background:#fff3cf;padding:9px 12px;margin:12px 0 0;border-radius:4px}#note:empty{display:none}
+#items{columns:4;column-gap:16px;margin-top:0}#items section{border:0;padding:0 0 12px;break-inside:avoid}#items h3{margin:0 0 6px;font-size:16px}
+#items button{display:block;width:100%;text-align:left;padding:7px 12px;line-height:1.3;margin-top:6px;min-height:46px}#items small{display:block;font-size:13px;color:var(--sub)}
+@media(min-width:1001px){#items section:nth-child(2),#items section:nth-child(4),#items section:nth-child(5){break-after:column}}@media(max-width:1000px){#items{columns:3}}@media(max-width:860px){#items{columns:2}}@media(max-width:560px){#items{columns:1}#input{padding:18px 16px 40px}}
+.big{display:block;width:100%;min-height:64px;font-size:20px;margin-top:20px}
+#check{display:none;height:100vh;height:100dvh;background:var(--desk);color:#fff;padding:18px 28px 20px;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:14px 24px}
+body.checking #check{display:grid}body.checking #input{display:none}
+#check h2{font-size:26px;margin:0}#check header p{margin:2px 0 0;font-size:16px}
+#view{display:grid;place-items:center;overflow:hidden}#view svg{width:100%;height:100%;max-width:100%;max-height:100%}
+#facts{display:flex;flex-wrap:wrap;gap:8px 44px;margin:0}#facts div{display:flex;gap:14px;align-items:baseline}#facts dt{font-size:15px;white-space:nowrap}#facts dd{margin:0;font-size:26px;font-weight:700;line-height:1.3}
+#bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}#bar .pri{background:#fff;color:var(--ac);border-color:#fff;font-size:20px;min-height:64px;padding:0 36px;margin-left:auto}#bar button{min-height:56px}#bar button:disabled{opacity:.5}#tune{background:none;color:#fff;border-color:rgb(255 255 255/.55)}
+#msg{flex:1 0 100%;margin:0;font-size:16px}#msg:empty{display:none}
+#fine{display:none;background:#fff;color:var(--ink);border-radius:4px;padding:6px 18px 18px;overflow-y:auto;overscroll-behavior:contain}
+.adj #fine{display:block}#check.adj{grid-template-columns:minmax(0,1fr) 380px}.adj header,.adj #bar{grid-column:1/-1}.adj #fine{grid-column:2;grid-row:2/4}
+#size{display:grid;gap:10px;margin-top:10px}#size[hidden]{display:none}#size div{display:flex;align-items:center;gap:8px}#size input{width:84px;margin:0;text-align:center}#size button{width:52px;padding:0;font-size:22px}
+@media(max-width:860px){#check{padding:16px 16px 20px}#check.adj{grid-template:auto 32vh auto minmax(0,1fr) auto/minmax(0,1fr);}.adj #fine{grid-column:1;grid-row:4}.adj #bar{grid-row:5}#facts dd{font-size:22px}#check h2{font-size:22px}}
+@media(max-width:560px){#bar .pri{margin:0;flex:1 1 100%;order:-1}#bar button{flex:1}}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:flex;gap:8px;margin-top:6px}li button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint{font-size:14px;color:var(--sub);margin:8px 0 0}
+section{border-top:1px solid var(--line);padding:12px 0 18px}
+h2{font-size:18px;margin:0 0 6px}
+#tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-bottom:14px}#tabs button{border-radius:0;padding:8px 4px;line-height:1.3;min-height:60px;margin-left:-1px}#tabs button:first-child{border-radius:4px 0 0 4px;margin-left:0}#tabs button:last-child{border-radius:0 4px 4px 0}#tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.opts{display:grid;gap:8px;margin-top:10px}.opts button{text-align:left;padding:8px 14px;line-height:1.35;min-height:54px}.opts small{display:block;font-size:14px;color:var(--sub)}.ask{font-weight:700;margin:16px 0 0}
+#word{height:56px;font-size:19px}
+
+#picked{display:flex;gap:12px;align-items:center;border:2px solid var(--ac);border-radius:4px;padding:10px 12px}#picked div{flex:1}#picked b{display:block;font-size:18px}#picked span{font-size:14px;color:var(--sub)}
+[hidden]{display:none!important}#who{margin:0;font-size:15px}#none{font-size:15px;margin:12px 0 0}
+#n1{height:52px;font-size:20px}.opts button:disabled{opacity:.45}.adds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+details{border-top:1px solid var(--line);padding:4px 0}summary{min-height:50px;display:flex;align-items:center;cursor:pointer;color:var(--sub)}summary::before{content:"▸";margin-right:8px}details[open] summary::before{content:"▾"}details[open]{padding-bottom:18px}
+#print{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{html,body{height:auto;background:#fff}#app{display:none!important}#print{display:block;line-height:0}#print svg{display:block}#print .ghost,#print .guide{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div id="app">
+<main id="input">
+<h1>のし紙作成</h1>
+<section><h2>1. 何に使いますか</h2>
+<div id="pick">
+<div id="tabs" class="nar"><button data-t="word">表書きを選ぶ</button><button data-t="scene">用途から選ぶ</button><button data-t="free">自由に書く</button></div>
+<div id="t-word" class="nar"><label for="word">お客様に言われた言葉を選びます</label><select id="word"></select><div id="which"></div></div>
+<div id="t-scene"><div id="items"></div></div>
+<div id="t-free" class="nar"><label for="free">書く言葉（14文字まで）</label><input type="text" id="free" maxlength="14" autocomplete="off"><p class="ask">どんなときに使いますか</p><p class="hint">水引を自動で選ぶために使います。</p><div id="scenes" class="opts"></div></div></div>
+<div id="picked" class="nar" hidden><div><b id="pname"></b><span id="auto"></span></div><button id="again">変更</button></div>
+</section>
+<section id="step2" hidden><div class="nar"><h2>2. 名前を入れてください</h2>
+<p id="who"></p>
+<label for="n1">名前</label><input type="text" id="n1" maxlength="16" autocomplete="off">
+<div id="more" hidden><label for="n2">2人目の名前</label><input type="text" id="n2" maxlength="16" autocomplete="off">
+<label for="n3">3人目の名前</label><input type="text" id="n3" maxlength="16" autocomplete="off">
+<label class="ck"><input type="checkbox" id="couple">ご夫婦（1人目は名字と名前、2人目は名前だけ）</label></div>
+<div id="orgw" hidden><label for="org">会社名・肩書き</label><input type="text" id="org" maxlength="24" autocomplete="off"></div>
+<p class="adds"><button id="addn">＋ 連名にする</button><button id="addo">＋ 会社名を入れる</button></p>
+<button id="see" class="pri big">確認画面へ</button></div>
+</section>
+<details><summary>前に印刷したもの</summary><div class="nar"><ul id="list"></ul><p class="hint">新しい順に30件まで、このiPadに残ります。押すと確認画面が開きます。</p></div></details>
+<details><summary>店の設定（店長用）</summary><div class="nar">
+<label for="shop">店名（左下に小さく印刷。空欄なら入りません）</label><input type="text" id="shop" maxlength="30">
+<label for="mc">お葬式・法事の水引の色</label><select id="mc"><option value="black">黒白</option><option value="yellow">黄白（関西など）</option></select>
+<label for="font">書体</label><select id="font"></select>
+<label for="mode">印刷する内容</label><select id="mode"><option value="all">水引・のしも印刷（白い紙）</option><option value="text">文字だけ印刷（市販ののし紙）</option></select>
+<div class="two"><div><label for="dx">横のずれ調整（mm）</label><input type="number" id="dx" step="0.5" min="-70" max="70"></div>
+<div><label for="dy">縦のずれ調整（mm）</label><input type="number" id="dy" step="0.5" min="-70" max="70"></div></div>
+<p class="hint">右・下がプラスです。印刷の位置が紙とずれるときに使います。</p></div></details>
+</main>
+<main id="check">
+<header><h2>こちらの内容でよろしいですか</h2><p>お名前の漢字と表書きを、お確かめください。</p></header>
+<div id="view"></div>
+<dl id="facts"></dl>
+<aside id="fine"><p id="note" role="status"></p>
+<label for="paper">紙のサイズ</label><select id="paper"></select>
+<div id="size"><div><span>横</span><button data-k="pw" data-d="-5" aria-label="横を5mm小さく">−</button><input type="number" id="pw" min="120" max="297" inputmode="numeric" aria-label="横（mm）"><button data-k="pw" data-d="5" aria-label="横を5mm大きく">＋</button></div><div><span>縦</span><button data-k="ph" data-d="-5" aria-label="縦を5mm小さく">−</button><input type="number" id="ph" min="60" max="210" inputmode="numeric" aria-label="縦（mm）"><button data-k="ph" data-d="5" aria-label="縦を5mm大きく">＋</button><span>mm</span></div></div><label for="title">表書き</label><input type="text" id="title" maxlength="14">
+<div class="three"><div><label for="knot">水引の結び</label><select id="knot"><option value="bow">蝶結び</option><option value="cut">結び切り</option><option value="awaji">あわじ結び</option><option value="none">なし</option></select></div>
+<div><label for="color">水引の色</label><select id="color"><option value="red">紅白</option><option value="black">黒白</option><option value="yellow">黄白</option></select></div>
+<div><label for="cords">水引の本数</label><select id="cords"><option>5</option><option>7</option><option>10</option></select></div></div>
+<label class="ck"><input type="checkbox" id="noshi">右上にのしを付ける</label>
+<label for="ts">表書きの大きさ <span id="tsv"></span></label><input type="range" id="ts" min="50" max="150" step="5">
+<label for="ns">名前の大きさ <span id="nsv"></span></label><input type="range" id="ns" min="50" max="150" step="5">
+<label class="ck"><input type="checkbox" id="pale">文字を薄墨にする</label>
+<p class="hint">紙のサイズは次からも残ります。ほかは、次のお客様に進むと自動の設定に戻ります。</p></aside>
+<div id="bar"><button id="back">入力を直す</button><button id="tune">調整</button><button id="next" hidden>次のお客様へ</button><button id="go" class="pri">この内容で印刷</button><p id="msg" role="status"></p></div>
+</main>
+</div>
+<div id="print"></div>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// [用途, 表書き, 結び, 本数, のし, 種別, 名前の案内, 補足]
+const G='贈る人の名前を入れます。',FAM='ご家族の名字を入れます。';
+const SW='お詫びする人の名前か、会社名を入れます。';
+const USES=[
+['お祝いを贈る',[
+['結婚のお祝い','寿','cut',10,1,'wed',G,''],
+['出産のお祝い','御出産御祝','bow',5,1,'',G,''],
+['入学・卒業・就職のお祝い','御祝','bow',5,1,'',G,''],
+['新築・引っ越しのお祝い','御新築御祝','bow',5,1,'',G,''],
+['開店・開業のお祝い','御開店御祝','bow',5,1,'',G,''],
+['長寿のお祝い','寿','bow',5,1,'',G,'還暦・古希・喜寿・米寿など'],
+['そのほかのお祝い','御祝','bow',5,1,'',G,'誕生日・昇進・記念日など']]],
+['お祝い・お見舞いのお返し',[
+['結婚のお返し','内祝','cut',10,1,'wed','結婚後の名字か、ご夫婦の名前を入れます。',''],
+['出産のお返し','内祝','bow',5,1,'','赤ちゃんの名前を入れるのが一般的です。',''],
+['そのほかのお祝いのお返し','内祝','bow',5,1,'','お祝いをもらった人の名前か、名字を入れます。','入学・新築・長寿など'],
+['お見舞いのお返し（治った）','快気祝','cut',5,1,'sick','お見舞いをもらった人の名前か、名字を入れます。','全快したとき'],
+['お見舞いのお返し（通院・療養中）','快気内祝','cut',5,1,'sick','お見舞いをもらった人の名前か、名字を入れます。','退院したが治療が続くとき']]],
+['季節のあいさつ',[
+['お中元','御中元','bow',5,1,'',G,''],
+['お歳暮','御歳暮','bow',5,1,'',G,''],
+['お年賀','御年賀','bow',5,1,'',G,'正月のあいさつ'],
+['暑中見舞い','暑中御見舞','bow',5,1,'',G,'立秋（8月7日ごろ）より前'],
+['残暑見舞い','残暑御見舞','bow',5,1,'',G,'立秋（8月7日ごろ）から8月末'],
+['寒中見舞い','寒中御見舞','bow',5,1,'',G,'正月を過ぎてから立春（2月4日ごろ）まで']]],
+['お礼・あいさつ',[
+['お礼','御礼','bow',5,1,'',G,''],
+['引っ越し・開業のあいさつ','御挨拶','bow',5,1,'',G,''],
+['送別・転勤・退職','御餞別','bow',5,1,'',G,''],
+['粗品','粗品','bow',5,1,'','店名や会社名を入れます。名前なしでも使えます。',''],
+['景品','景品','bow',5,1,'','名前なしでも使えます。','']]],
+['お見舞いを贈る',[
+['病気・けがのお見舞い','御見舞','cut',5,0,'sick',G,''],
+['発表会・楽屋のお見舞い','楽屋御見舞','bow',5,1,'',G,'舞台・コンサートなどの差し入れ']]],
+['お葬式・法事',[
+['香典返し（志）','志','cut',5,0,'m',FAM+'「山田家」のように「家」を付けることもあります。','迷ったらこれ'],
+['香典返し（満中陰志）','満中陰志','cut',5,0,'m',FAM,'四十九日のあと。関西などで使います'],
+['香典返し（偲び草）','偲び草','cut',5,0,'m',FAM,'お客様から指定があったとき'],
+['法事の引き出物・お返し','粗供養','cut',5,0,'m',FAM,'参列した人に渡す品'],
+['お供え','御供','cut',5,0,'m',G,'お葬式や法事に持って行く品。迷ったらこれ'],
+['お供え（御霊前）','御霊前','cut',5,0,'m',G,'お客様から指定があったとき'],
+['お供え（御仏前）','御仏前','cut',5,0,'m',G,'お客様から指定があったとき']]],
+['お詫び',[
+['お詫び','御詫び','cut',5,0,'s',SW,'迷ったらこれ'],
+['お詫び（水引なし）','御詫び','none',5,0,'s',SW,'紅白の水引を避けたいとき']]]];
+// 表書きから選ぶ：[言葉, [[場面, 結び, 本数, のし, 種別, 名前の案内], ...]]
+const B=['bow',5,1,''],WD=['cut',10,1,'wed'],RT=['cut',5,1,'sick'],M=['cut',5,0,'m'];
+const WORDS=[
+['お返し',[['内祝',[['出産のお返し',...B,'赤ちゃんの名前を入れるのが一般的です。'],['結婚のお返し',...WD,'結婚後の名字か、ご夫婦の名前を入れます。'],['お見舞いのお返し',...RT,'お見舞いをもらった人の名前か、名字を入れます。'],['そのほか（入学・新築など）',...B,'お祝いをもらった人の名前か、名字を入れます。']]],
+ ['快気祝',[['',...RT,'お見舞いをもらった人の名前か、名字を入れます。']]],['快気内祝',[['',...RT,'お見舞いをもらった人の名前か、名字を入れます。']]]]],
+['お祝い',[['御祝',[['結婚のお祝い',...WD,G],['結婚以外のお祝い',...B,G]]],['寿',[['結婚のお祝い',...WD,G],['長寿のお祝い',...B,G]]],['御結婚御祝',[['',...WD,G]]],['御出産御祝',[['',...B,G]]],['御入学御祝',[['',...B,G]]],['御新築御祝',[['',...B,G]]],['御開店御祝',[['',...B,G]]]]],
+['お礼・あいさつ',[['御礼',[['ふつうのお礼',...B,G],['結婚のお礼',...WD,G],['お見舞いのお礼',...RT,G]]],['御挨拶',[['',...B,G]]],['御餞別',[['',...B,G]]],['寸志',[['',...B,G]]],['粗品',[['',...B,'店名や会社名を入れます。名前なしでも使えます。']]],['景品',[['',...B,'名前なしでも使えます。']]],['記念品',[['',...B,'名前なしでも使えます。']]],['心ばかり',[['',...B,G]]],['奉納',[['',...B,G]]],['楽屋御見舞',[['',...B,G]]],['御見舞',[['','cut',5,0,'sick',G]]]]],
+['お詫び',['御詫び','深謝'].map(w=>[w,[['水引あり（迷ったらこれ）','cut',5,0,'s',SW],['水引なし（紅白を避けたいとき）','none',5,0,'s',SW]]])],
+['季節',['御中元','御歳暮','御年賀','暑中御見舞','残暑御見舞','寒中御見舞'].map(w=>[w,[['',...B,G]]])],
+['お葬式・法事',[...['志','満中陰志','偲び草','粗供養'].map(w=>[w,[['',...M,FAM]]]),...['御供','御霊前','御仏前'].map(w=>[w,[['',...M,G]]])]]];
+const WL=WORDS.flatMap(g=>g[1]);
+const SCENES=[['お祝い・お礼・あいさつ','結婚以外',...B],['結婚に関するもの','お祝いもお返しも',...WD],['お見舞いを贈る','病気・けが','cut',5,0,'sick'],['お見舞いのお返し','退院・全快',...RT],['お詫び','紅白の結び切り、のしなし','cut',5,0,'s'],['お葬式・法事','お供えもお返しも',...M]];
+const FLAT=USES.flatMap(g=>g[1]);
+// [表示名, 紙の横, 紙の縦, 並べる枚数]。cut と trial は「店のサイズ」（pw×ph）を使う
+const PAPERS={cut:['店のサイズ',297,210],trial:['A4に印刷して切る',297,210],a4:['A4 横',297,210],a3:['A3 横',420,297],b4:['B4 横',364,257],b5:['B5 横',257,182],a5:['A5 横',210,148],tan:['短冊のし（A4横に3枚・裁断）',297,210,3]};
+const FONTS={syuku:['毛筆・楷書風',"'Yuji Syuku','HG正楷書体-PRO','HGSeikaishotaiPRO','YuKyokasho','Klee',serif"],boku:['毛筆・太め',"'Yuji Boku','HG行書体','HGGyoshotai',serif"],min:['明朝体',"'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif"]};
+const COLORS={red:[['#fff','#bdb6b0'],['#cf1f2e','#8f0f1b']],black:[['#fff','#b3b3b3'],['#2b2b2e','#000']],yellow:[['#fff','#b9b5a8'],['#f0c419','#b08a00']]};
+const IDS=['title','org','n1','n2','n3','couple','knot','color','cords','noshi','paper','mode','dx','dy','font','ts','ns','pale','shop','mc','pw','ph'];
+const DEF={title:'御祝',org:'',n1:'',n2:'',n3:'',couple:false,knot:'bow',color:'red',cords:'5',noshi:true,paper:'cut',pw:297,ph:150,mode:'all',dx:0,dy:0,font:'syuku',ts:100,ns:100,pale:false,shop:'',mc:'black'};
+const SHOP=['paper','mode','dx','dy','font','shop','mc','pw','ph'],CUST=IDS.filter(i=>!SHOP.includes(i)&&i!=='use');
+let use=null,store={cur:DEF,saved:[]};
+// 店の設定だけ引き継ぐ。前のお客様の入力は残さない
+try{const s=JSON.parse(localStorage.getItem('noshi.v2'));if(s&&s.cur){const c={...DEF};SHOP.forEach(k=>{if(k in s.cur)c[k]=s.cur[k]});if(!(s.pv>=2))c.paper=DEF.paper;store={cur:c,saved:s.saved||[]}}}catch(e){}
+const persist=()=>{try{localStorage.setItem('noshi.v2',JSON.stringify({...store,pv:2}));return true}catch(e){return false}};
+
+$('paper').innerHTML=Object.entries(PAPERS).map(([k,p])=>`<option value="${k}">${p[0]}</option>`).join('');
+$('font').innerHTML=Object.entries(FONTS).map(([k,p])=>`<option value="${k}">${p[0]}</option>`).join('');
+
+const read=()=>{const o={};for(const i of IDS){const e=$(i);o[i]=e.type==='checkbox'?e.checked:e.value}return o};
+const fill=o=>{for(const i of IDS){const e=$(i);if(e.type==='checkbox')e.checked=!!o[i];else e.value=o[i]}};
+
+/* ---- 水引 ---- */
+// 通過点からなめらかな線を作る
+function curve(p){const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;
+ for(let k=0;k<16;k++){const t=k/16,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(3*b[j]-a[j]-3*c[j]+d[j])*t3)))}}
+ o.push(p[p.length-1]);return o}
+// 線を本数分、平行に並べる
+function bundle(pts,n,w,col){let s='';for(let c=0;c<n;c++){const f=(c-(n-1)/2)*w;let d='';
+ pts.forEach((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;d+=(i?'L':'M')+(p[0]-y/l*f).toFixed(2)+' '+(p[1]+x/l*f).toFixed(2)});
+ s+=`<path d="${d}" stroke="${col[1]}" stroke-width="${w}"/><path d="${d}" stroke="${col[0]}" stroke-width="${w*.74}"/>`}
+ return `<g fill="none" stroke-linejoin="round">${s}</g>`}
+let uid=0;
+// 交差を順にたどり、上・下を交互に重ねる
+function weave(A,B,n,w,cA,cB){
+ const S=[A,B],X=[];
+ const hit=(p,q,r,s)=>{const d=(q[0]-p[0])*(s[1]-r[1])-(q[1]-p[1])*(s[0]-r[0]);if(!d)return;const t=((r[0]-p[0])*(s[1]-r[1])-(r[1]-p[1])*(s[0]-r[0]))/d,u=((r[0]-p[0])*(q[1]-p[1])-(r[1]-p[1])*(q[0]-p[0]))/d;if(t>=0&&t<1&&u>=0&&u<1)return[p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1]),t,u]};
+ for(let a=0;a<2;a++)for(let b=a;b<2;b++)for(let i=0;i<S[a].length-1;i++)for(let j=(a===b?i+2:0);j<S[b].length-1;j++){const h=hit(S[a][i],S[a][i+1],S[b][j],S[b][j+1]);if(h)X.push({p:h,v:[[a,i+h[2]],[b,j+h[3]]],over:-1})}
+ for(let s=0;s<2;s++){const V=[];X.forEach(x=>x.v.forEach((v,k)=>{if(v[0]===s)V.push([v[1],x,k])}));V.sort((a,b)=>a[0]-b[0]);
+  let ph=0;V.forEach((v,i)=>{if(v[1].over>=0&&v[1].v[1-v[2]][0]!==s)ph=(v[1].over===v[2]?0:1)^(i&1)});
+  V.forEach((v,i)=>{if(v[1].over<0)v[1].over=((i&1)^ph)===0?v[2]:1-v[2]})}
+ const col=[cA,cB];let out=bundle(A,n,w,cA)+bundle(B,n,w,cB);
+ for(const x of X){const [s,t]=x.v[x.over],i=Math.floor(t),P=S[s],Q=S[x.v[1-x.over][0]],q=Math.floor(x.v[1-x.over][1]);const D=(p,i)=>{const e=[p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]],l=Math.hypot(...e)||1;return[e[0]/l,e[1]/l]},e=D(P,i),f=D(Q,q),sn=Math.max(.3,Math.abs(e[0]*f[1]-e[1]*f[0])),cs=Math.abs(e[0]*f[0]+e[1]*f[1]);let a=i,b=i;const R=n*w*.55*(1+cs)/sn+1;
+  while(a>0&&Math.hypot(P[a][0]-x.p[0],P[a][1]-x.p[1])<R)a--;while(b<P.length-1&&Math.hypot(P[b][0]-x.p[0],P[b][1]-x.p[1])<R)b++;
+  out+=bundle(P.slice(a,b+1),n,w,col[s])}
+ return out}
+const mir=p=>p.map(([x,y])=>[-x,y]);
+function mizuhiki(o,W,k){ // 中心(0,0)、W=半幅、k=倍率
+ const n=+o.cords,[L,R]=COLORS[o.color],w=n>5?(n>7?.78:.95):1.15,E=W/k+3;let g='';
+ if(o.knot==='bow'){
+  g+=bundle([[-E,0],[0,0]],n,w,L)+bundle([[0,0],[E,0]],n,w,R);
+  const loop=curve([[0,0],[9,-9],[21,-16],[31,-15.5],[33,-8.5],[25,-3],[12,-1],[0,0]]),tail=curve([[0,0],[5,5],[11,13],[19,20],[27,23]]);
+  g+=bundle(mir(tail),n,w,L)+bundle(tail,n,w,R)+bundle(mir(loop),n,w,L)+bundle(loop,n,w,R);
+  g+=bundle(curve([[0,-4.6],[.7,0],[0,4.6]]),n,w*1.08,R);
+ }else if(o.knot==='cut'){
+  const a=curve([[-E,0],[-30,0],[-18,-1],[-8.5,1],[0,6.5],[9,12],[16.5,10],[19,1.5],[14,-6.5],[0,-12.5],[-12,-17],[-23,-23],[-31,-30]]);
+  g+=weave(a,mir(a),n,w*.95,L,R);
+ }else if(o.knot==='awaji'){
+  const a=curve([[-E,0],[-34,0],[-21,-1.5],[-10,0],[0,7],[11,14],[20,12],[24.5,2],[20,-9],[10,-14.5],[0,-10.5],[-8,-2],[-12,8],[-17,18],[-27,26]]);
+  g+=weave(a,mir(a),n,w*.72,L,R);
+ }
+ return `<g transform="scale(${k})">${g}</g>`}
+function noshiMark(k){return `<g transform="rotate(6) scale(${k})" stroke-linejoin="round" stroke-width=".35">
+<path d="M-7.5-21L0-24.5L7.5-21L8.5-6L3.6 24L-3.6 24L-8.5-6Z" fill="#fff" stroke="#b9a9a0"/>
+<path d="M-1.7-27L1.7-27L1.7 20L-1.7 20Z" fill="#f3c63a" stroke="#b98a14"/>
+<path d="M-7.5-21L-1-16L-1.2 24L-3.6 24L-8.5-6Z" fill="#cf1f2e" stroke="#8f0f1b"/>
+<path d="M7.5-21L1-16L1.2 24L3.6 24L8.5-6Z" fill="#cf1f2e" stroke="#8f0f1b"/>
+<path d="M-8.5-6L-7.5-21L-5.6-19.5L-6.3-6L-2.6 24L-3.6 24Z M8.5-6L7.5-21L5.6-19.5L6.3-6L2.6 24L3.6 24Z" fill="#fff" stroke="#b9a9a0"/>
+<path d="M-7.2 2L7.2 2L6.3 7.4L-6.3 7.4Z" fill="#fff" stroke="#b9a9a0"/><path d="M-7 3.4L7 3.4M-6.5 6L6.5 6" stroke="#cf1f2e" stroke-width=".7"/></g>`}
+
+/* ---- 縦書き ---- */
+const seg=s=>{s=s.trim().replace(/[!-~]/g,c=>String.fromCharCode(c.charCodeAt(0)+0xFEE0));return self.Intl&&Intl.Segmenter?[...new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(s)].map(x=>x.segment):Array.from(s)};
+function vtext(str,x,y0,y1,size,stretch,al,cls){ // al: 0=上 .5=中 1=下
+ const c=seg(str);if(!c.length)return'';const H=y1-y0,u=c.map(ch=>/\s/.test(ch)?.5:1),tot=u.reduce((a,b)=>a+b,0);
+ const fs=Math.min(size,H/(tot*1.02)),st=Math.max(fs*1.02,Math.min(H/tot,fs*stretch)),used=st*tot-(st-fs);let y=y0+(H-used)*al,o='';
+ c.forEach((ch,i)=>{const cy=y+fs/2;y+=st*u[i];if(/\s/.test(ch))return;
+  const rot=/[ー－―〜～（）「」【】＝…]/.test(ch),sm=/[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ]/.test(ch),pu=/[、。，．]/.test(ch);
+  const px=x+(sm?fs*.1:pu?fs*.6:0),py=cy+(sm?-fs*.08:pu?-fs*.6:0);
+  o+=`<text x="${px.toFixed(2)}" y="${(py+fs*.36).toFixed(2)}" font-size="${fs.toFixed(2)}" text-anchor="middle"${rot?` transform="rotate(90 ${px.toFixed(2)} ${py.toFixed(2)})"`:''}>${esc(ch)}</text>`});
+ return o}
+
+/* ---- 1枚分 ---- */
+function face(o,w,h,tan){
+ const k=tan?.72*h/210:h/210,cy=h*.5,cx=w/2,only=o.mode==='text',g=only?' class="ghost" opacity=".28"':'';let s='';
+ if(o.knot!=='none')s+=`<g${g} transform="translate(${cx} ${cy})">${mizuhiki(o,w/2,k*1.12)}</g>`;
+ if(o.noshi)s+=`<g${g} transform="translate(${tan?w-15:w-w*.115} ${h*.185})">${noshiMark(k*(tan?.8:1.05))}</g>`;
+ const bk=h/210,top=(tan?.09:.075)*h,te=cy-(o.knot==='none'?8:o.knot==='bow'?15:o.knot==='cut'?25:21)*k,ns=cy+(o.knot==='none'?8:o.knot==='awaji'?(o.org.trim()||o.n2.trim()?31:24):o.knot==='bow'?17:20)*k,ne=h*.945;
+ let t=vtext(o.title,cx,top,te,(tan?15:19)*bk*o.ts/100,1.55,.4);
+ const N=[o.n1,o.n2,o.n3].filter(x=>x.trim()),nz=(tan?11:14)*bk*o.ns/100*(N.length>2?.84:N.length>1?.92:1),gap=nz*1.32;
+ const len=Math.max(1,...N.map(x=>seg(x).length)),fs=Math.min(nz,(ne-ns)/(len*1.02));
+ const xs=N.map((_,i)=>o.couple?cx-i*gap:cx+((N.length-1)/2-i)*gap);
+ N.forEach((x,i)=>t+=vtext(x,xs[i],ns,ne,fs,1.3,o.couple&&i?1:.35));
+ if(o.org.trim())t+=vtext(o.org,(N.length?Math.max(...xs)+nz*1.08:cx),ns,ne,N.length?nz*.55:nz,1.1,0);
+ s+=`<g transform="translate(${only?+o.dx||0:0} ${only?+o.dy||0:0})" fill="${o.pale?'#85858a':'#111'}" font-family="${FONTS[o.font][1]}"${o.font==='min'?' font-weight="600"':''}>${t}</g>`;
+ if(o.shop.trim())s+=`<text x="${8*bk}" y="${h-7*bk}" font-size="${(tan?3:4)*bk}" fill="#444" font-family="${FONTS.min[1]}">${esc(o.shop)}</text>`;
+ return s}
+const lim=(v,a,b,d)=>{v=+v;return v?Math.min(b,Math.max(a,v)):d};
+// W,H=のし1枚　PW,PH=印刷する用紙　x,y=用紙の中での位置
+function dims(o){const [,PW,PH,n=1]=PAPERS[o.paper],own=o.paper==='cut'||o.paper==='trial';if(!own)return{W:PW,H:PH,PW,PH,n,x:0,y:0};
+ const W=lim(o.pw,120,297,297),H=lim(o.ph,60,210,150);
+ // 切った紙：左右のガイドで真ん中を通り、のしの右端が先に入る
+ return o.paper==='cut'?{W,H,PW,PH,n,x:PW-W,y:(PH-H)/2}:{W,H,PW,PH,n,x:0,y:0}}
+function sheet(o,mm){const {W,H,PW,PH,n,x,y}=dims(o),w=W/n;let s='';
+ for(let i=0;i<n;i++){const id='c'+(uid++);s+=`<clipPath id="${id}"><rect width="${w}" height="${H}"/></clipPath><g transform="translate(${i*w} 0)"><g clip-path="url(#${id})">${face(o,w,H,n>1)}</g></g>`;
+  if(i)s+=`<path d="M${i*w} 0V${H}" stroke="#999" stroke-width=".2" stroke-dasharray="2 2"/>`}
+ if(!mm)return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="のし紙の仕上がり"><rect class="guide" width="${W}" height="${H}" fill="#fff"/>${s}</svg>`;
+ if(o.paper==='trial'){if(H<PH)s+=`<path d="M0 ${H}H${W}" stroke="#888" stroke-width=".25" stroke-dasharray="3 2"/>`;if(W<PW)s+=`<path d="M${W} 0V${H}" stroke="#888" stroke-width=".25" stroke-dasharray="3 2"/>`;
+  if(H<=PH-10)s+=`<text x="${W/2}" y="${H+7}" font-size="4" text-anchor="middle" fill="#888" font-family="'Shippori Mincho',serif" font-weight="600">この線で切ってください</text>`}
+ const all=o.mode==='all',X=x+(all?+o.dx||0:0),Y=y+(all?+o.dy||0:0);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" width="${PW}mm" height="${PH}mm"><rect class="guide" width="${PW}" height="${PH}" fill="#fff"/><g transform="translate(${X} ${Y})">${s}</g></svg>`}
+
+function advise(o){const u=use,k=u[5],m=o.color==='black'||o.color==='yellow';
+ if(k==='wed'&&o.knot==='bow')return'蝶結びは「何度でも結び直せる」形のため、結婚には結び切りかあわじ結びが一般的です。';
+ if(k==='m'&&o.noshi)return'弔事では、のしを付けないのが一般的です。';
+ if(k==='m'&&!m&&o.knot!=='none')return'弔事の水引は、黒白か黄白が一般的です。';
+ if(k==='m'&&o.knot==='bow')return'弔事の水引は、結び切りかあわじ結びが一般的です。';
+ if(k!=='m'&&m)return'黒白・黄白の水引は弔事用です。';
+ if(k==='s'&&o.noshi)return'お詫びの品には、のしを付けないのが一般的です。';
+ if(k==='s'&&(o.knot==='bow'||o.knot==='awaji'))return'お詫びの水引は、繰り返さないよう結び切りが一般的です。';
+ if(k==='sick'&&o.knot==='bow')return'お見舞いや快気祝いは、繰り返さないよう結び切りが一般的です。';
+ return''}
+const KN={bow:'蝶結び',cut:'結び切り',awaji:'あわじ結び',none:'水引なし'},CN={red:'紅白',black:'黒白',yellow:'黄白'};
+function draw(){const o=read(),u=use;store.cur=o;persist();
+ document.body.classList.toggle('mourn',!!u&&u[5]==='m');
+ $('view').innerHTML=u?sheet(o):'';
+ $('go').disabled=!u;$('note').textContent=u?advise(o):'';$('tsv').textContent=o.ts+'%';$('nsv').textContent=o.ns+'%';
+ $('pick').hidden=!!u;$('picked').hidden=!u;$('step2').hidden=!u;$('who').textContent=u?u[6]:'';
+ const names=[o.n1,o.n2,o.n3].map(x=>x.trim()).filter(Boolean);
+ $('facts').innerHTML=[['表書き',o.title],...(o.org.trim()?[['会社名・肩書き',o.org]]:[]),['お名前',names.join('・')||'なし']].map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
+ if(u){$('pname').textContent=u[0];$('auto').textContent=`「${o.title}」　${o.knot==='none'?'水引なし':CN[o.color]+'の'+KN[o.knot]}　のし${o.noshi?'あり':'なし'}`}
+ const z=dims(o),own=o.paper==='cut'||o.paper==='trial',sz=`横${lim(o.pw,120,297,297)}×縦${lim(o.ph,60,210,150)}`;
+ $('paper').querySelector('[value=cut]').textContent=`${sz}（切った紙）`;$('paper').querySelector('[value=trial]').textContent=`${sz}（A4に印刷して切る）`;
+ $('size').hidden=!own;
+ const p=PAPERS[o.paper];$('pg').textContent=`@page{size:${p[1]}mm ${p[2]}mm;margin:0}`}
+function preset(){const u=use;for(const i of['ts','ns','pale'])$(i).type==='checkbox'?$(i).checked=DEF[i]:$(i).value=DEF[i];
+ $('title').value=u[1];$('knot').value=u[2];$('cords').value=u[3];$('noshi').checked=!!u[4];$('color').value=u[5]==='m'?$('mc').value:'red'}
+$('size').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=$(b.dataset.k);i.value=lim(+i.value+ +b.dataset.d,+i.min,+i.max,DEF[i.id]);draw()};
+$('size').addEventListener('change',e=>{const i=e.target;i.value=lim(i.value,+i.min,+i.max,DEF[i.id]);draw()});
+/* 用途の一覧 */
+const ORDER=[0,6,1,3,2,5,4];
+$('items').innerHTML=ORDER.map(k=>`<section><h3>${USES[k][0]}</h3>${USES[k][1].map(u=>`<button data-u="${FLAT.indexOf(u)}">${u[0]}${u[7]?`<small>${u[7]}</small>`:''}</button>`).join('')}</section>`).join('');
+/* 入力画面と、お客様に見せる確認画面 */
+function show(c){document.activeElement?.blur();document.body.classList.toggle('checking',c);$('check').classList.remove('adj');$('tune').textContent='調整';$('msg').textContent='';$('next').hidden=true;if(c)warm();scrollTo(0,0)}
+$('see').onclick=()=>show(true);$('back').onclick=()=>show(false);
+$('tune').onclick=()=>{const on=$('check').classList.toggle('adj');$('tune').textContent=on?'調整を閉じる':'調整'};
+const choose=u=>{use=u;$('msg').textContent='';preset();draw();scrollTo(0,0);$('n1').focus()};
+$('items').onclick=e=>{const b=e.target.closest('button');if(b)choose(FLAT[+b.dataset.u])};
+/* 入口の切り替え */
+let tab='word';
+function setTab(t){tab=t;for(const b of $('tabs').children){const on=b.dataset.t===t;b.setAttribute('aria-pressed',on);$('t-'+b.dataset.t).hidden=!on}}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)};
+$('word').innerHTML='<option value="">選んでください</option>'+WORDS.map(g=>`<optgroup label="${g[0]}">${g[1].map(w=>`<option value="${WL.indexOf(w)}">${w[0]}</option>`).join('')}</optgroup>`).join('');
+const fromWord=(w,o)=>choose([o[0]?`${w[0]}（${o[0].replace(/（.*）$/,'')}）`:w[0],w[0],...o.slice(1)]);
+$('word').onchange=()=>{const w=WL[$('word').value];$('which').innerHTML='';if(!$('word').value)return;
+ if(w[1].length===1)return fromWord(w,w[1][0]);
+ $('which').innerHTML=`<p class="ask">${w[1][0][4]==='s'?'水引を付けますか':`何の「${w[0]}」ですか`}</p><p class="hint">水引が変わるので、お客様に確認してください。</p><div class="opts">${w[1].map((o,i)=>`<button data-w="${i}">${o[0]}</button>`).join('')}</div>`};
+$('which').onclick=e=>{const b=e.target.closest('button');if(b){const w=WL[$('word').value];fromWord(w,w[1][b.dataset.w])}};
+$('scenes').innerHTML=SCENES.map((c,i)=>`<button data-s="${i}">${c[0]}<small>${c[1]}</small></button>`).join('');
+const freeOk=()=>{for(const b of $('scenes').children)b.disabled=!$('free').value.trim()};
+$('free').oninput=freeOk;
+$('scenes').onclick=e=>{const b=e.target.closest('button');if(b){const c=SCENES[b.dataset.s];choose([c[0],$('free').value.trim(),...c.slice(2),'お客様の指定どおりに入れます。'])}};
+const reset=()=>{use=null;$('word').value='';$('which').innerHTML='';$('msg').textContent=''};
+$('again').onclick=()=>{reset();draw()};
+const open2=()=>{$('more').hidden=!($('n2').value||$('n3').value);$('addn').hidden=!$('more').hidden;$('orgw').hidden=!$('org').value;$('addo').hidden=!$('orgw').hidden};
+$('addn').onclick=()=>{$('more').hidden=false;$('addn').hidden=true;$('n2').focus()};
+$('addo').onclick=()=>{$('orgw').hidden=false;$('addo').hidden=true;$('org').focus()};
+$('next').onclick=()=>{reset();$('free').value='';freeOk();setTab('word');fill({...DEF,...Object.fromEntries(SHOP.map(k=>[k,store.cur[k]]))});open2();draw();show(false)};
+/* 印刷したもの */
+function keep(){const o={u:use};CUST.forEach(i=>o[i]=store.cur[i]);const j=JSON.stringify(o);
+ store.saved=[o,...store.saved.filter(s=>JSON.stringify(s)!==j)].slice(0,30);persist();list();$('next').hidden=false}
+const nm=s=>[].concat(s.u)[0];
+function list(){$('list').innerHTML=store.saved.map((s,i)=>`<li><button data-o="${i}">${esc([s.title,nm(s)===s.title?'':nm(s),s.org,s.n1,s.n2,s.n3].filter(Boolean).join('　'))}</button><button data-d="${i}" aria-label="${esc(s.title+' '+s.n1)}を削除">削除</button></li>`).join('')||'<li class="hint">まだありません</li>'}
+$('list').onclick=e=>{const d=e.target.dataset;if(d.o){const s=store.saved[d.o];use=Array.isArray(s.u)?s.u:FLAT.find(u=>u[0]===s.u)||FLAT[0];fill({...store.cur,...s});open2();draw();show(true)}else if(d.d){store.saved.splice(d.d,1);persist();list()}};
+$('app').addEventListener('input',e=>{if(['word','free'].includes(e.target.id))return;if(e.target.id==='mc'&&use&&use[5]==='m')$('color').value=$('mc').value;draw()});
+const prep=()=>{$('print').innerHTML=!use?'':sheet(read(),true)};
+addEventListener('beforeprint',prep);
+/* iPad用：見本と同じ図を実寸のPDFにする */
+function paint(svg,W,H,px){const c=document.createElement('canvas');c.width=Math.round(W*px);c.height=Math.round(H*px);const g=c.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.scale(px,px);
+ const get=(e,k,p)=>e.getAttribute(k)??p[k];
+ (function walk(e,p){if(/ghost|guide/.test(e.getAttribute('class')||'')||e.tagName==='clipPath')return;g.save();
+  for(const m of (e.getAttribute('transform')||'').matchAll(/(\w+)\(([^)]*)\)/g)){const v=m[2].trim().split(/[\s,]+/).map(Number);
+   if(m[1]==='translate')g.translate(v[0],v[1]||0);else if(m[1]==='scale')g.scale(v[0],v[1]??v[0]);else if(m[1]==='rotate'){g.translate(v[1]||0,v[2]||0);g.rotate(v[0]*Math.PI/180);g.translate(-v[1]||0,-v[2]||0)}}
+  const cl=/#(\w+)/.exec(e.getAttribute('clip-path')||'');if(cl){const b=svg.querySelector('#'+cl[1]+' rect');g.beginPath();g.rect(0,0,+b.getAttribute('width'),+b.getAttribute('height'));g.clip()}
+  const q={};for(const k of['fill','stroke','stroke-width','stroke-linejoin','stroke-dasharray','font-family','font-weight','font-size','text-anchor'])q[k]=get(e,k,p);
+  if(e.tagName==='path'){const d=new Path2D(e.getAttribute('d'));if(q.fill!=='none'){g.fillStyle=q.fill||'#000';g.fill(d)}
+   if(q.stroke&&q.stroke!=='none'){g.strokeStyle=q.stroke;g.lineWidth=+(q['stroke-width']||1);g.lineJoin=q['stroke-linejoin']||'miter';g.setLineDash(q['stroke-dasharray']?q['stroke-dasharray'].split(' ').map(Number):[]);g.stroke(d)}}
+  if(e.tagName==='text'){const z=+q['font-size'],K=20;g.fillStyle=q.fill||'#000';g.textAlign=q['text-anchor']==='middle'?'center':'left';g.font=`${q['font-weight']||400} ${z*K}px ${q['font-family']}`;
+   g.translate(+e.getAttribute('x'),+e.getAttribute('y'));g.scale(1/K,1/K);g.fillText(e.textContent,0,0)}
+  for(const k of e.children)walk(k,q);g.restore()})(svg,{});return c}
+function pdf(){const o=read(),{PW:W,PH:H}=dims(o);const box=document.createElement('div');box.innerHTML=sheet(o,true);
+ const c=paint(box.firstChild,W,H,Math.min(300/25.4,Math.sqrt(15e6/(W*H)))),bin=atob(c.toDataURL('image/jpeg',.94).split(',')[1]);
+ const img=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)img[i]=bin.charCodeAt(i);
+ // 紙は縦向きに給紙されるので、ページを縦にして図を90度回す（縮小を防ぐ）
+ const w=+(H*72/25.4).toFixed(2),h=+(W*72/25.4).toFixed(2),st=`q 0 ${h} ${-w} 0 ${w} 0 cm /I Do Q`;
+ const parts=[],off=[];let n=0;const enc=new TextEncoder(),add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);n+=b.length},ob=(i,x)=>{off[i]=n;add(`${i} 0 obj\n${x}`)};
+ add('%'+'PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>\nendobj\n');ob(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n');
+ ob(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>\nendobj\n`);
+ ob(4,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>\nstream\n`);add(img);add('\nendstream\nendobj\n');
+ ob(5,`<</Length ${st.length}>>\nstream\n${st}\nendstream\nendobj\n`);
+ const x=n;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'})}
+const tablet=/iPad|iPhone|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+const hosted=!!(window.claude&&window.claude.use);let dl=null;
+if(hosted)window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+const say=t=>{$('msg').textContent=t};
+// 押した直後に共有画面を開く必要があるので、書体は先に読み込んでおく
+const warm=()=>{const o=read(),f=FONTS[o.font][1].split(',')[0],t=o.title+o.org+o.n1+o.n2+o.n3;return Promise.all([document.fonts.load(`40px ${f}`,t||'祝'),document.fonts.load("600 40px 'Shippori Mincho'",o.shop+'この線で切ってください')]).catch(()=>{})};
+$('go').onclick=async()=>{const b=$('go');b.disabled=true;say('');
+ try{await Promise.race([warm(),new Promise(r=>setTimeout(r,2500))]);
+  if(!hosted&&!tablet){prep();window.print();keep();return}
+  const name=('のし_'+$('title').value+'_'+($('n1').value||$('org').value)).replace(/[\\/:*?"<>|\s]+/g,'')+'.pdf',data=pdf();
+  if(hosted){if(!dl){say('準備中です。数秒待ってから、もう一度「この内容で印刷」を押してください。');return}
+   await dl.save({filename:name,data});keep();say('PDFができました。開いた画面で「プリント」を選んでください。横向きに見えますが、そのままで正しく印刷されます。');return}
+  const file=new File([data],name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});keep()}
+  else{prep();window.print();keep()}
+ }catch(e){const c=e&&(e.code||e.name);if(c!=='declined'&&c!=='AbortError')say('印刷画面を開けませんでした。もう一度「この内容で印刷」を押してください。')}
+ finally{b.disabled=!use}};
+let wt;$('app').addEventListener('input',()=>{clearTimeout(wt);wt=setTimeout(warm,300)});
+setTab('word');freeOk();
+fill(store.cur);open2();list();draw();
+}
+</script><style>/* 書体（SIL Open Font License 1.1）: Yuji Syuku, Yuji Boku, Shippori Mincho */
+@font-face{font-family:'Yuji Syuku';font-weight:400;unicode-range:U+100-10FFFF;src:url(font1.woff2) format('woff2')}
+@font-face{font-family:'Yuji Syuku';font-weight:400;unicode-range:U+0-FF;src:url(font2.woff2) format('woff2')}
+@font-face{font-family:'Yuji Boku';font-weight:400;unicode-range:U+100-10FFFF;src:url(font3.woff2) format('woff2')}
+@font-face{font-family:'Yuji Boku';font-weight:400;unicode-range:U+0-FF;src:url(font4.woff2) format('woff2')}
+@font-face{font-family:'Shippori Mincho';font-weight:600;unicode-range:U+100-10FFFF;src:url(font5.woff2) format('woff2')}
+@font-face{font-family:'Shippori Mincho';font-weight:600;unicode-range:U+0-FF;src:url(font6.woff2) format('woff2')}
+</style>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script>
+</body></html>
