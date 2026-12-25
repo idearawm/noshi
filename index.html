@@ -231,7 +231,7 @@ function mizuhiki(o,W,k){ // 中心(0,0)、W=半幅、k=倍率
   g+=weave(a,mir(a),n,w*.72,L,R);
  }
  return `<g transform="scale(${k})">${g}</g>`}
-function noshiMark(k){return `<g transform="rotate(6) scale(${k})" stroke-linejoin="round" stroke-width=".35">
+function noshiMark(k){return `<g transform="scale(${k})" stroke-linejoin="round" stroke-width=".35">
 <path d="M-7.5-21L0-24.5L7.5-21L8.5-6L3.6 24L-3.6 24L-8.5-6Z" fill="#fff" stroke="#b9a9a0"/>
 <path d="M-1.7-27L1.7-27L1.7 20L-1.7 20Z" fill="#f3c63a" stroke="#b98a14"/>
 <path d="M-7.5-21L-1-16L-1.2 24L-3.6 24L-8.5-6Z" fill="#cf1f2e" stroke="#8f0f1b"/>
